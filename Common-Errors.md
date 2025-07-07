@@ -1,3 +1,7 @@
+## What/Where is the target hypervisor?
+
+The target hypervisor will always be in L1 VM, so it will always be in the snapshot. HyperPill will reload the snapshot, so the target hyperpill will be resumed to take any input.
+
 ## Problem: "bus error"
 
 Empty /dev/shm first.  However, if the host's physical memory is small, take a smaller snapshot. In practice, I found a PC/laptop with 16GB memory cannot load an 8GB snapshot.  To take a smaller snapshot, for example, change the command line to run L1 VM from -m 8G to -m 4G and the command line to run L2 VM from -m 4G to 2G.
