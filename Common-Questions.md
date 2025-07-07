@@ -1,6 +1,19 @@
 ## What/Where is the target hypervisor?
 
-The target hypervisor will always be in L1 VM, so it will always be in the snapshot. HyperPill will reload the snapshot, so the target hyperpill will be resumed to take any input.
+The target hypervisor will always be in the L1 VM, so it will always be in the snapshot. HyperPill will reload the snapshot, so the target hyperpill will be resumed to take any input.
+
+## After modifying HyperPill, how to make sure not to break existing functionality?
+
+Here is a prepared snapshot to reproduce CVE-2021-3947.
+
+https://drive.google.com/file/d/1Q5kVxLTwsl4OC1i3SvWgwmg6QUEy4mSe/view?usp=sharing
+
+export PROJECT_ROOT=/absolute/path/to/HyperPill/
+export SNAPSHOT_BASE=/absolute/path/to/snapshots/cve-2021-3947
+export MANUAL_RANGES=$SNAPSHOT_BASE/mtree
+export RANGE_REGEX="nvme"
+# FUZZ_DEBUG_DISASM=1
+KVM=1 $PROJECT_ROOT/tests/run_hyperpill.sh cve-2021-3947
 
 ## Problem: "bus error"
 
