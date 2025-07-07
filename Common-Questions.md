@@ -1,20 +1,25 @@
 ## What/Where is the target hypervisor?
 
-The target hypervisor will always be in the L1 VM, so it will always be in the snapshot. HyperPill will reload the snapshot, so the target hyperpill will be resumed to take any input.
+The target hypervisor will always be in the L1 VM, so it will always be in the snapshot.
 
-## After modifying HyperPill, how to make sure not to break existing functionality?
+HyperPill will reload the snapshot, so the target hyperpill will be resumed to take any input.
+
+## When modifying HyperPill, how do I ensure that I do not break existing functionality?
+
+You should be able to reproduce CVE-2021-3947.
 
 Here is a prepared snapshot to reproduce CVE-2021-3947.
 
 https://drive.google.com/file/d/1Q5kVxLTwsl4OC1i3SvWgwmg6QUEy4mSe/view?usp=sharing
 
+```
 export PROJECT_ROOT=/absolute/path/to/HyperPill/
 export SNAPSHOT_BASE=/absolute/path/to/snapshots/cve-2021-3947
 export MANUAL_RANGES=$SNAPSHOT_BASE/mtree
 export RANGE_REGEX="nvme"
 # FUZZ_DEBUG_DISASM=1
 KVM=1 $PROJECT_ROOT/tests/run_hyperpill.sh cve-2021-3947
-
+```
 ## Problem: "bus error"
 
 Empty /dev/shm first.  However, if the host's physical memory is small, take a smaller snapshot. In practice, I found a PC/laptop with 16GB memory cannot load an 8GB snapshot.  To take a smaller snapshot, for example, change the command line to run L1 VM from -m 8G to -m 4G and the command line to run L2 VM from -m 4G to 2G.
