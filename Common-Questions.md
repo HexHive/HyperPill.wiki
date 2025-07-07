@@ -35,3 +35,14 @@ Solution: Disable host CPU features: by adding -hle,-rtm to the command line to 
 Note: Bochs doesn't support xtest. HLE and RTM has been removed from recent Intel chips.
 
 Later, I found Bochs doesn't support tpause as well. So, disable waitpkg.
+
+## How to add a debug stub?
+
+```
+    add_breakpoint(0x55a1d4190d17, [](bxInstruction_c *i) {
+        dump_regs();
+        fuzz_emu_stop_crash("Got you!\n");
+    });
+```
+
+This should work with symbolization as well, although that only really works well for adding bps to the beginning of functions. e.g add_breakpoint(sym_to_addr("firecracker", "core::panicking::panic_fmt")
