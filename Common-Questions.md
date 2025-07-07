@@ -46,3 +46,10 @@ Later, I found Bochs doesn't support tpause as well. So, disable waitpkg.
 ```
 
 This should work with symbolization as well, although that only really works well for adding bps to the beginning of functions. e.g add_breakpoint(sym_to_addr("firecracker", "core::panicking::panic_fmt")
+
+## What kind of coverage can HyperPill collect?
+
+When fuzzing, HyperPill collects edge coverage of both QEMU and KVM as feedback.
+
+The coverage report is only for the QEMU source code. The reason we report qemu source coverage rather than everything else is that it's basically the benchmark for comparisons in past papers
+
