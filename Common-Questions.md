@@ -53,3 +53,6 @@ When fuzzing, HyperPill collects edge coverage of both QEMU and KVM as feedback.
 
 The coverage report is only for the QEMU source code. The reason we report qemu source coverage rather than everything else is that it's basically the benchmark for comparisons in past papers
 
+## Why Bochs?
+
+QEMU does not support VT-x emulation. SVM emulation was also lacking.
